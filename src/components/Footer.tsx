@@ -258,9 +258,16 @@ export const Footer: React.FC = () => {
             </button>
           </div>
           <div className="flex items-center gap-4 text-neutral-400">
-            <span className="hover:text-white cursor-pointer transition-colors" title="Instagram">
+            <a
+              href="https://www.instagram.com/wiktripadventure?gwpx=emVnYW1heTV3ejFh"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white cursor-pointer transition-colors"
+              title="Instagram: @wiktripadventure"
+              aria-label="Instagram"
+            >
               <Instagram className="w-4 h-4" />
-            </span>
+            </a>
             <span className="hover:text-white cursor-pointer transition-colors" title="YouTube">
               <Youtube className="w-4 h-4" />
             </span>

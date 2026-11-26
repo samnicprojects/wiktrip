@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useApp } from '../context/AppContext';
 import { SafeImage } from './SafeImage';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
@@ -12,13 +11,16 @@ export interface BannerItem {
 }
 
 export const HeroBanner: React.FC = () => {
-  const { setCurrentPage } = useApp();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isSliderPaused, setIsSliderPaused] = useState(false);
 
-  const handleJumpToLandingPage = () => {
-    setCurrentPage('events');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const whatsappUrl = `https://wa.me/919711720218?text=${encodeURIComponent(
+    'Hi Wiktrip! I would like to book a stay / tent pitching at Wiktrip Campsite for The Hornbill Music Festival 2026. Please share available packages, amenities, and booking details.'
+  )}`;
+
+  const handleWhatsAppRedirect = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    window.open(whatsappUrl, '_blank');
   };
 
   // Pure banner images uploaded in public/ (no text overlays)
@@ -28,14 +30,14 @@ export const HeroBanner: React.FC = () => {
       src: '/banner.png',
       alt: 'The Hornbill Music Festival 2026 - Wiktrip Campsite Official Stay Partner',
       title: 'The Hornbill Music Festival 2026',
-      linkAction: handleJumpToLandingPage
+      linkAction: handleWhatsAppRedirect
     },
     {
       id: 'banner-hornbill-campsite',
       src: '/banner2.png',
       alt: 'The Hornbill Music Festival 2026 - Explore Wiktrip Campsite',
       title: 'Explore Wiktrip Campsite 2026',
-      linkAction: handleJumpToLandingPage
+      linkAction: handleWhatsAppRedirect
     }
   ];
 
@@ -67,7 +69,7 @@ export const HeroBanner: React.FC = () => {
     >
       {/* Edge-to-Edge Full-Width Panoramic Banner */}
       <div
-        onClick={handleJumpToLandingPage}
+        onClick={handleWhatsAppRedirect}
         className="relative w-full overflow-hidden bg-neutral-950 cursor-pointer group select-none"
       >
         <SafeImage
@@ -78,14 +80,13 @@ export const HeroBanner: React.FC = () => {
 
         {/* Desktop Only Floating "Book Stay Here" Button (hidden on mobile, inside banner on desktop) */}
         <div className="hidden sm:block absolute sm:bottom-6 sm:right-6 lg:right-10 z-30">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleJumpToLandingPage();
-            }}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-2.5 sm:gap-3.5 pl-2 sm:pl-2.5 pr-4 sm:pr-5 py-2 sm:py-2.5 bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] hover:from-[#EA580C] hover:to-[#9A3412] text-white rounded-full shadow-[0_10px_30px_rgba(249,115,22,0.45)] hover:shadow-[0_12px_35px_rgba(249,115,22,0.65)] hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white/60 cursor-pointer group/btn backdrop-blur-md"
-            aria-label="Book Stay Here - Hornbill Festival Campsite"
+            aria-label="Book Stay Here on WhatsApp - Hornbill Festival Campsite"
           >
             {/* Guide Avatar with animated radar ping */}
             <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-white shrink-0 shadow-md bg-neutral-900">
@@ -117,7 +118,7 @@ export const HeroBanner: React.FC = () => {
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/25 flex items-center justify-center shrink-0 group-hover/btn:translate-x-1 group-hover/btn:bg-white text-white group-hover/btn:text-[#EA580C] transition-all duration-300 shadow-sm">
               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
             </div>
-          </button>
+          </a>
         </div>
 
         {/* Carousel arrows */}
@@ -166,11 +167,12 @@ export const HeroBanner: React.FC = () => {
       {/* Mobile View: Button moved into the blank space directly below the banner */}
       <div className="block sm:hidden w-full bg-[#F8F9F6] px-4 pt-3.5 pb-2 text-[#0B0D0C]">
         <div className="max-w-md mx-auto flex justify-center">
-          <button
-            type="button"
-            onClick={handleJumpToLandingPage}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full inline-flex items-center justify-between gap-3 px-3 py-2 bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#C2410C] hover:from-[#EA580C] hover:to-[#9A3412] text-white rounded-full shadow-[0_8px_20px_rgba(249,115,22,0.35)] active:scale-95 transition-all duration-300 border-2 border-white/60 cursor-pointer group/btn"
-            aria-label="Book Stay Here - Hornbill Festival Campsite"
+            aria-label="Book Stay Here on WhatsApp - Hornbill Festival Campsite"
           >
             {/* Guide Avatar with animated radar ping */}
             <div className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white shrink-0 shadow-md bg-neutral-900">
@@ -202,7 +204,7 @@ export const HeroBanner: React.FC = () => {
             <div className="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center shrink-0 group-hover/btn:translate-x-1 group-hover/btn:bg-white text-white group-hover/btn:text-[#EA580C] transition-all duration-300 shadow-sm">
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </div>
-          </button>
+          </a>
         </div>
       </div>
     </section>

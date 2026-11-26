@@ -58,7 +58,8 @@ import {
   Bed,
   Coffee,
   Bath,
-  HeartPulse
+  HeartPulse,
+  Instagram
 } from 'lucide-react';
 
 export const HomeView: React.FC = () => {
@@ -205,6 +206,38 @@ export const HomeView: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8F9F6] text-[#0B0D0C]">
+      {/* =========================================================================
+          RIGHT-SIDE MIDDLE FLOATING INSTAGRAM BUTTON
+          Fixed vertically centered on right edge to redirect to official Instagram account
+          ========================================================================= */}
+      <aside
+        aria-label="Instagram Profile"
+        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex items-center select-none"
+      >
+        <a
+          href="https://www.instagram.com/wiktripadventure?gwpx=emVnYW1heTV3ejFh"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center gap-2.5 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white pl-3.5 pr-2.5 sm:pr-3 py-3 rounded-l-2xl shadow-[0_8px_25px_rgba(220,39,67,0.45)] hover:shadow-[0_12px_32px_rgba(220,39,67,0.7)] hover:pl-4 transition-all duration-300 cursor-pointer border-y border-l border-white/30 backdrop-blur-sm"
+          title="Follow @wiktripadventure on Instagram"
+          aria-label="Follow Wiktrip on Instagram"
+        >
+          <div className="relative flex items-center justify-center">
+            <Instagram className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2] group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-white animate-ping" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-white" />
+          </div>
+          <div className="hidden sm:flex flex-col text-left leading-tight pr-1">
+            <span className="text-[9px] uppercase font-bold text-white/85 tracking-wider">
+              Follow Us
+            </span>
+            <span className="text-xs font-black tracking-tight mt-0.5">
+              @wiktripadventure
+            </span>
+          </div>
+        </a>
+      </aside>
+
       {/* =========================================================================
           SECTION 1: HERO BANNER (DEDICATED COMPONENT)
           ========================================================================= */}
