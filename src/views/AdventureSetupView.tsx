@@ -1228,26 +1228,29 @@ export const AdventureSetupView: React.FC = () => {
                     {/* Spec Matrix Grid */}
                     <div className="mt-5 grid grid-cols-2 gap-2.5 bg-white p-4 rounded-2xl border border-neutral-200/90 shadow-sm">
                       {setup.highlightSpecs &&
-                        Object.entries(setup.highlightSpecs).map(([label, val]) => (
-                          <div key={label} className="text-left">
-                            <span className="text-[10px] text-neutral-400 uppercase font-bold block">
-                              {label}
-                            </span>
-                            <span className="text-xs font-bold text-[#0B0D0C] block mt-0.5">
-                              {val}
-                            </span>
-                          </div>
-                        ))}
+                        Object.entries(setup.highlightSpecs)
+                          .filter(([label]) => !label.toLowerCase().includes('budget') && !label.toLowerCase().includes('price'))
+                          .map(([label, val]) => (
+                            <div key={label} className="text-left">
+                              <span className="text-[10px] text-neutral-400 uppercase font-bold block">
+                                {label}
+                              </span>
+                              <span className="text-xs font-bold text-[#0B0D0C] block mt-0.5">
+                                {val}
+                              </span>
+                            </div>
+                          ))}
                     </div>
                   </div>
 
                   <div className="mt-6 pt-5 border-t border-neutral-200 flex items-center justify-between">
                     <div>
                       <span className="text-[10px] text-neutral-400 uppercase tracking-wider block font-bold">
-                        Indicative Budget
+                        Commercial Pricing
                       </span>
-                      <span className="font-display text-xl font-black text-[#556B2F]">
-                        {setup.indicativeBudget}
+                      <span className="text-xs sm:text-sm font-bold text-[#556B2F] flex items-center gap-1.5 mt-0.5">
+                        <span className="w-2 h-2 rounded-full bg-[#25D366] inline-block" />
+                        <span>Custom Quote on Request</span>
                       </span>
                     </div>
 
@@ -1530,10 +1533,11 @@ export const AdventureSetupView: React.FC = () => {
                   <div className="mt-5 pt-4 border-t border-neutral-100 flex items-center justify-between">
                     <div>
                       <span className="text-[9px] text-neutral-400 uppercase font-bold block">
-                        Indicative Budget
+                        Commercial Pricing
                       </span>
-                      <span className="font-display text-base font-black text-[#556B2F]">
-                        {item.indicativeBudget}
+                      <span className="text-xs font-bold text-[#556B2F] flex items-center gap-1 mt-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] inline-block" />
+                        <span>Quote on Request</span>
                       </span>
                     </div>
 
@@ -1900,19 +1904,24 @@ export const AdventureSetupView: React.FC = () => {
                     <span className="font-bold text-neutral-900">{selectedAttraction.installationTime}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-neutral-400 block uppercase font-bold">Indicative Budget</span>
-                    <span className="font-black text-[#556B2F]">{selectedAttraction.indicativeBudget}</span>
+                    <span className="text-[10px] text-neutral-400 block uppercase font-bold">Commercial Pricing</span>
+                    <span className="font-bold text-[#556B2F] flex items-center gap-1 mt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] inline-block" />
+                      <span>Custom Quote on Request</span>
+                    </span>
                   </div>
                 </div>
 
                 {selectedAttraction.highlightSpecs && (
                   <div className="pt-3 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    {Object.entries(selectedAttraction.highlightSpecs).map(([label, val]) => (
-                      <div key={label} className="bg-white p-3 rounded-xl border border-neutral-200/80">
-                        <span className="text-[10px] text-neutral-400 block uppercase font-bold">{label}</span>
-                        <span className="font-bold text-neutral-800 text-xs mt-0.5 block">{val}</span>
-                      </div>
-                    ))}
+                    {Object.entries(selectedAttraction.highlightSpecs)
+                      .filter(([label]) => !label.toLowerCase().includes('budget') && !label.toLowerCase().includes('price'))
+                      .map(([label, val]) => (
+                        <div key={label} className="bg-white p-3 rounded-xl border border-neutral-200/80">
+                          <span className="text-[10px] text-neutral-400 block uppercase font-bold">{label}</span>
+                          <span className="font-bold text-neutral-800 text-xs mt-0.5 block">{val}</span>
+                        </div>
+                      ))}
                   </div>
                 )}
               </div>
@@ -1924,7 +1933,7 @@ export const AdventureSetupView: React.FC = () => {
               )}
 
               <div className="text-[11px] text-neutral-600 bg-amber-50 border border-amber-200 p-4 rounded-2xl leading-relaxed">
-                <strong className="text-amber-900">Note:</strong> The investment figures are presented as “Indicative Budget”. Final quotations depend on topographical soil bearing, span clearances, anchor requirements and custom destination capacity.
+                <strong className="text-amber-900">Note:</strong> Final commercial quotations depend on topographical soil bearing, span clearances, anchor requirements and custom destination capacity.
               </div>
             </div>
 

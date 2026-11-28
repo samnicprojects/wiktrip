@@ -16,6 +16,7 @@ import {
 } from '../data/mockData';
 import { SafeImage } from '../components/SafeImage';
 import { HeroBanner } from '../components/HeroBanner';
+import { HornbillCampsiteSection } from '../components/HornbillCampsiteSection';
 import {
   Compass,
   MapPin,
@@ -242,6 +243,12 @@ export const HomeView: React.FC = () => {
           SECTION 1: HERO BANNER (DEDICATED COMPONENT)
           ========================================================================= */}
       <HeroBanner />
+
+      {/* =========================================================================
+          SECTION 2: HORNBILL FESTIVAL 2026 CAMPSITE BASE CAMP (DEDICATED SECTION)
+          Created from the festival base camp flyer with packages, inclusions & amenities
+          ========================================================================= */}
+      <HornbillCampsiteSection />
 
       {/* =========================================================================
           SECTION 2: EXPLORE BY CATEGORY (ECOSYSTEM NAVIGATION)

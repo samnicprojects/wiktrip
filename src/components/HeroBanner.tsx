@@ -27,16 +27,9 @@ export const HeroBanner: React.FC = () => {
   const publicBanners: BannerItem[] = [
     {
       id: 'banner-hornbill-official',
-      src: '/banner.png',
+      src: '/banner2.png',
       alt: 'The Hornbill Music Festival 2026 - Wiktrip Campsite Official Stay Partner',
       title: 'The Hornbill Music Festival 2026',
-      linkAction: handleWhatsAppRedirect
-    },
-    {
-      id: 'banner-hornbill-campsite',
-      src: '/banner2.png',
-      alt: 'The Hornbill Music Festival 2026 - Explore Wiktrip Campsite',
-      title: 'Explore Wiktrip Campsite 2026',
       linkAction: handleWhatsAppRedirect
     }
   ];
@@ -154,9 +147,8 @@ export const HeroBanner: React.FC = () => {
                     e.stopPropagation();
                     setCurrentSlide(idx);
                   }}
-                  className={`h-1.5 sm:h-2.5 rounded-full transition-all cursor-pointer ${
-                    idx === currentSlide ? 'w-5 sm:w-8 bg-[#F97316]' : 'w-1.5 sm:w-2.5 bg-white/60 hover:bg-white'
-                  }`}
+                  className={`h-1.5 sm:h-2.5 rounded-full transition-all cursor-pointer ${idx === currentSlide ? 'w-5 sm:w-8 bg-[#F97316]' : 'w-1.5 sm:w-2.5 bg-white/60 hover:bg-white'
+                    }`}
                 />
               ))}
             </div>
