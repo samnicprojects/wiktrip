@@ -97,7 +97,7 @@ export const HomeView: React.FC = () => {
       case 'High Ropes Course':
         return 'Multi-tier aerial obstacle courses with continuous zero-unhook safety lifelines.';
       case 'Go-Kart Track':
-        return 'Turnkey racing circuits with FIA-grade impact barriers, lap timing & kart fleets.';
+        return 'Racing circuits with FIA-grade impact barriers, lap timing & kart fleets.';
       case 'Glass Skywalk':
         return 'Cantilevered toughened glass skywalks with dramatic valley views and viral footfall!';
       case 'Climbing Wall':
@@ -109,7 +109,7 @@ export const HomeView: React.FC = () => {
 
   const handleSetupWhatsApp = () => {
     const loc = setupLocation.trim() ? ` at ${setupLocation}` : '';
-    const msg = `Hello Wiktrip Adventure Setup Desk! I am interested in building a ${setupType}${loc}. Please share indicative turnkey costs and a site feasibility blueprint.`;
+    const msg = `Hello Wiktrip Adventure Setup Desk! I am interested in building a ${setupType}${loc}. Please share setup costs and a site feasibility blueprint.`;
     window.open(`https://wa.me/919711720218?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -306,8 +306,8 @@ export const HomeView: React.FC = () => {
               {
                 title: 'Adventure Setup',
                 sub: 'Build Parks & Attractions',
-                tag: 'Turnkey',
-                overview: 'Turnkey park engineering: certified ziplines, bungee towers, high ropes & go-kart arenas.',
+                tag: 'Engineering',
+                overview: 'Park engineering & attraction setup: certified ziplines, bungee towers, high ropes & go-kart arenas.',
                 image: '/images/adventure/aerial.jpg',
                 icon: Flame,
                 btnText: 'Build Setup',
@@ -480,13 +480,13 @@ export const HomeView: React.FC = () => {
               <div className="mb-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#25D366]/15 border border-[#25D366]/30 text-xs font-bold uppercase tracking-wider text-[#25D366] mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-                  <span>Turnkey Adventure Setup</span>
+                  <span>Adventure Attraction Setup</span>
                 </div>
                 <h3 className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">
                   Build Your Adventure Attraction
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-300 mt-1">
-                  Select an attraction to receive turnkey cost breakdown & site feasibility blueprints.
+                  Select an attraction to receive setup cost breakdown & site feasibility blueprints.
                 </p>
               </div>
 
@@ -553,7 +553,7 @@ export const HomeView: React.FC = () => {
                       />
                       <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-white animate-ping" />
                     </div>
-                    <span>Get Turnkey Setup Cost & Feasibility on WhatsApp</span>
+                    <span>Get Setup Cost & Feasibility on WhatsApp</span>
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>

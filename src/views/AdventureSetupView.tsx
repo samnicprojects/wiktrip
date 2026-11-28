@@ -989,7 +989,7 @@ export const AdventureSetupView: React.FC = () => {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-wider text-[#F97316] mb-6 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Turnkey Destination Engineering & Setup</span>
+                <span>Destination Engineering & Setup</span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
