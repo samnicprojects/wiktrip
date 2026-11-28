@@ -1031,7 +1031,7 @@ export const AdventureSetupView: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-display text-lg font-black text-white block leading-tight">26+</span>
-                    <span className="text-[11px] text-neutral-400 block">Turnkey Setups</span>
+                    <span className="text-[11px] text-neutral-400 block">Adventure Setups</span>
                   </div>
                 </div>
 
@@ -1050,7 +1050,7 @@ export const AdventureSetupView: React.FC = () => {
                     <Layers className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="font-display text-lg font-black text-white block leading-tight">Turnkey</span>
+                    <span className="font-display text-lg font-black text-white block leading-tight">Complete</span>
                     <span className="text-[11px] text-neutral-400 block">End-to-End</span>
                   </div>
                 </div>
@@ -1088,7 +1088,7 @@ export const AdventureSetupView: React.FC = () => {
                     <span>Destination Masterplan</span>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-emerald-500/90 text-white text-[11px] font-extrabold backdrop-blur-md shadow-md">
-                    Turnkey Park
+                    Adventure Park
                   </span>
                 </div>
 
@@ -1359,7 +1359,7 @@ export const AdventureSetupView: React.FC = () => {
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBECE7] text-xs uppercase font-extrabold tracking-widest text-[#556B2F]">
               <Layers className="w-3.5 h-3.5" />
-              <span>26 Turnkey Adventure Setups</span>
+              <span>26 Adventure Setups</span>
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B0D0C] mt-2">
               Adventure Setup Catalogue

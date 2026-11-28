@@ -433,7 +433,7 @@ export const HomeView: React.FC = () => {
 
       {/* =========================================================================
           SECTION 3: INTERACTIVE ADVENTURE SETUP CONCIERGE & FEASIBILITY PLANNER
-          Featuring full 3D Guide/Engineer character guiding B2B turnkey setup inquiries
+          Featuring full 3D Guide/Engineer character guiding B2B adventure setup inquiries
           ========================================================================= */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl sm:rounded-[36px] bg-gradient-to-br from-[#121614] via-[#1a221d] to-[#0c0f0d] border border-white/15 shadow-2xl overflow-hidden p-6 sm:p-10 lg:p-12 text-white">
