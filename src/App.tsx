@@ -28,6 +28,7 @@ import { CareerView } from './views/CareerView';
 import { TestimonialsView } from './views/TestimonialsView';
 import { AboutView } from './views/AboutView';
 import { ContactView } from './views/ContactView';
+import { CampsiteTermsView } from './views/CampsiteTermsView';
 
 const MainContent: React.FC = () => {
   const { currentPage, toastMessage } = useApp();
@@ -66,6 +67,8 @@ const MainContent: React.FC = () => {
         return <AboutView />;
       case 'contact':
         return <ContactView />;
+      case 'campsite-terms':
+        return <CampsiteTermsView />;
       default:
         return <HomeView />;
     }

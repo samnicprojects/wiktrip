@@ -667,6 +667,20 @@ export const DetailModal: React.FC = () => {
                       </div>
                     </div>
                   )}
+
+                  {/* Official Campsite Terms & Conditions Quick Summary */}
+                  <div className="pt-3 border-t border-white/10 space-y-2">
+                    <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+                      Campsite Terms & Conditions (Hornbill 2026)
+                    </div>
+                    <ul className="space-y-1 text-[11px] text-neutral-300 leading-relaxed">
+                      <li>• <strong className="text-white">Booking & Payment:</strong> 50% advance payment mandatory to confirm booking; balance due at campsite.</li>
+                      <li>• <strong className="text-white">Cancellation & Refund:</strong> Once confirmed, all bookings are strictly non-refundable with no cancellation or modification under any circumstances.</li>
+                      <li>• <strong className="text-white">ILP & Packages:</strong> Inner Line Permit (ILP) is mandatory for Nagaland. Packages: Stay Only | Stay with Breakfast | Stay with Breakfast & Dinner.</li>
+                      <li>• <strong className="text-white">Campfire & Add-ons:</strong> Campfire ₹70/person (up to 4 hrs). Pickup/drop arranged in advance on request (T&amp;C apply).</li>
+                      <li>• <strong className="text-white">Guest Responsibilities:</strong> Guests are responsible for personal belongings and health/fitness in cold, high-altitude weather.</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useApp } from '../context/AppContext';
 import { SafeImage } from './SafeImage';
 import {
   Tent,
@@ -16,7 +17,8 @@ import {
   ArrowRight,
   Coffee,
   Compass,
-  ShieldCheck
+  ShieldCheck,
+  FileText
 } from 'lucide-react';
 
 interface TentPackage {
@@ -33,6 +35,13 @@ interface TentPackage {
 }
 
 export const HornbillCampsiteSection: React.FC = () => {
+  const { setCurrentPage } = useApp();
+
+  const handleOpenTermsPage = () => {
+    setCurrentPage('campsite-terms');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const tentPackages: TentPackage[] = [
     {
       id: 'premium-tent',
@@ -136,7 +145,7 @@ export const HornbillCampsiteSection: React.FC = () => {
     {
       icon: Flame,
       title: 'Campfire',
-      desc: 'Nightly bonfire gathering to meet fellow travelers and share stories'
+      desc: 'Nightly bonfire gathering (₹70/person up to 4 hours · T&C apply)'
     },
     {
       icon: Car,
@@ -209,7 +218,7 @@ export const HornbillCampsiteSection: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mt-6 text-xs text-neutral-300">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 font-medium">
               <Calendar className="w-3.5 h-3.5 text-[#F97316]" />
-              <span>1 – 10 December 2026</span>
+              <span>1 – 12 December 2026</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 font-medium">
               <MapPin className="w-3.5 h-3.5 text-[#25D366]" />
@@ -411,6 +420,35 @@ export const HornbillCampsiteSection: React.FC = () => {
               <span className="font-bold text-[#F97316]">Cabs Available on Demand</span>
             </div>
           </div>
+        </div>
+
+        {/* =========================================================================
+            CAMPSITE TERMS & CONDITIONS REDIRECT BUTTON
+            ========================================================================= */}
+        <div className="mb-10 rounded-2xl p-5 sm:p-6 bg-[#131714] border border-amber-400/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3.5 text-left">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
+              <FileText className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-display text-base sm:text-lg font-black text-white">
+                Campsite Terms &amp; Conditions
+              </h3>
+              <p className="text-xs text-neutral-400 mt-0.5">
+                50% advance payment, non-refundable policy, ILP requirement, campfire &amp; pickup rules.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleOpenTermsPage}
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0B0D0C] font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer shrink-0"
+          >
+            <FileText className="w-4 h-4" />
+            <span>View Terms &amp; Conditions</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
 
         {/* =========================================================================

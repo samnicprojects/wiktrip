@@ -221,10 +221,13 @@ export const BookingModal: React.FC = () => {
                     <span>✓ Food Court</span>
                     <span>✓ Cabs on Demand</span>
                     <span>✓ Charging Points</span>
-                    <span>✓ Campfire</span>
+                    <span>✓ Campfire (₹70/person)</span>
                     <span>✓ Toilets & Bathrooms</span>
                     <span>✓ Parking</span>
                     <span>✓ First Aid</span>
+                  </div>
+                  <div className="pt-2 border-t border-white/10 text-[10px] text-amber-300/90 leading-relaxed">
+                    <span className="font-bold text-amber-300">T&amp;C Notice:</span> 50% advance payment mandatory to confirm booking (non-refundable under any circumstances). Inner Line Permit (ILP) is mandatory for Nagaland. Packages: Stay Only | Stay with Breakfast | Stay with Breakfast &amp; Dinner.
                   </div>
                 </div>
               )}

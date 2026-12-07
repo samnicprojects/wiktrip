@@ -13,11 +13,12 @@ import {
   History,
   Sparkles,
   ArrowRight,
-  Info
+  Info,
+  FileText
 } from 'lucide-react';
 
 export const EventsView: React.FC = () => {
-  const { openDetail, openBooking } = useApp();
+  const { openDetail, openBooking, setCurrentPage } = useApp();
   const [filterTab, setFilterTab] = useState<'all' | 'upcoming' | 'music' | 'adventure' | 'past'>('all');
 
   const filteredEvents = EVENTS_DATA.filter((event) => {
@@ -199,6 +200,36 @@ export const EventsView: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Campsite Terms & Conditions Redirect Card */}
+        <div className="mt-12 rounded-2xl p-6 bg-[#0B0D0C] text-white border border-amber-400/25 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
+              <FileText className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-black text-white">
+                Hornbill 2026 Campsite Terms &amp; Conditions
+              </h3>
+              <p className="text-xs text-neutral-300 mt-0.5">
+                Review booking &amp; payment rules, cancellation policy, ILP requirement, food court, campfire &amp; guest responsibilities.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setCurrentPage('campsite-terms');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0B0D0C] font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
+          >
+            <FileText className="w-4 h-4" />
+            <span>View Terms &amp; Conditions</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </div>

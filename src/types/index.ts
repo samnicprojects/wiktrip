@@ -14,7 +14,8 @@ export type PageView =
   | 'career'
   | 'testimonials'
   | 'about'
-  | 'contact';
+  | 'contact'
+  | 'campsite-terms';
 
 export interface Hotel {
   id: string;

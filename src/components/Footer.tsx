@@ -223,7 +223,7 @@ export const Footer: React.FC = () => {
                 </button>
               </li>
               <li>
-                <button onClick={() => navTo('contact')} className="hover:text-white transition-colors">
+                <button onClick={() => navTo('campsite-terms')} className="hover:text-white transition-colors">
                   Terms of Booking
                 </button>
               </li>
@@ -250,7 +250,7 @@ export const Footer: React.FC = () => {
             <button onClick={() => navTo('contact')} className="hover:text-neutral-300 transition-colors">
               Privacy Policy
             </button>
-            <button onClick={() => navTo('contact')} className="hover:text-neutral-300 transition-colors">
+            <button onClick={() => navTo('campsite-terms')} className="hover:text-neutral-300 transition-colors">
               Terms
             </button>
             <button onClick={() => navTo('contact')} className="hover:text-neutral-300 transition-colors">

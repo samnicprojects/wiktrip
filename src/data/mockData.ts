@@ -306,7 +306,7 @@ export const EVENTS_DATA: EventItem[] = [
   {
     id: 'event-hornbill',
     title: 'The Hornbill Music Festival 2026',
-    date: 'Dec 01 - 10, 2026',
+    date: 'Dec 01 - 12, 2026',
     time: '09:00 AM onwards',
     location: 'Wiktrip Campsite, 1.2 km from Festival Ground, Kisama Heritage Village, Kohima, Nagaland',
     category: 'Festivals',

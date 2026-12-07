@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useApp } from '../context/AppContext';
 import { SafeImage } from './SafeImage';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, FileText } from 'lucide-react';
 
 export interface BannerItem {
   id: string;
@@ -11,8 +12,15 @@ export interface BannerItem {
 }
 
 export const HeroBanner: React.FC = () => {
+  const { setCurrentPage } = useApp();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isSliderPaused, setIsSliderPaused] = useState(false);
+
+  const handleOpenTermsPage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentPage('campsite-terms');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const whatsappUrl = `https://wa.me/919711720218?text=${encodeURIComponent(
     'Hi Wiktrip! I would like to book a stay / tent pitching at Wiktrip Campsite for The Hornbill Music Festival 2026. Please share available packages, amenities, and booking details.'
@@ -71,8 +79,18 @@ export const HeroBanner: React.FC = () => {
           className="w-full h-auto object-cover block"
         />
 
-        {/* Desktop Only Floating "Book Stay Here" Button (hidden on mobile, inside banner on desktop) */}
-        <div className="hidden sm:block absolute sm:bottom-6 sm:right-6 lg:right-10 z-30">
+        {/* Desktop Only Floating Action Buttons (hidden on mobile, inside banner on desktop) */}
+        <div className="hidden sm:flex items-center gap-3 absolute sm:bottom-6 sm:right-6 lg:right-10 z-30">
+          <button
+            type="button"
+            onClick={handleOpenTermsPage}
+            className="inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 bg-[#0B0D0C]/85 hover:bg-amber-400 text-amber-300 hover:text-[#0B0D0C] rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 border border-amber-400/60 cursor-pointer backdrop-blur-md text-xs sm:text-sm font-extrabold uppercase tracking-wide"
+            aria-label="View Campsite Terms and Conditions"
+          >
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>Terms &amp; Conditions</span>
+          </button>
+
           <a
             href={whatsappUrl}
             target="_blank"
@@ -156,9 +174,9 @@ export const HeroBanner: React.FC = () => {
         )}
       </div>
 
-      {/* Mobile View: Button moved into the blank space directly below the banner */}
+      {/* Mobile View: Buttons moved into the blank space directly below the banner */}
       <div className="block sm:hidden w-full bg-[#F8F9F6] px-4 pt-3.5 pb-2 text-[#0B0D0C]">
-        <div className="max-w-md mx-auto flex justify-center">
+        <div className="max-w-md mx-auto flex flex-col items-center gap-2">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -197,6 +215,17 @@ export const HeroBanner: React.FC = () => {
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </div>
           </a>
+
+          <button
+            type="button"
+            onClick={handleOpenTermsPage}
+            className="w-full py-2 px-4 rounded-full bg-[#0B0D0C] hover:bg-[#1a1f1c] text-amber-300 border border-amber-400/40 text-xs font-bold uppercase tracking-wide inline-flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer"
+            aria-label="View Campsite Terms and Conditions"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Campsite Terms &amp; Conditions</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </section>
