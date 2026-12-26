@@ -24,8 +24,8 @@ export const EventsView: React.FC = () => {
   const filteredEvents = EVENTS_DATA.filter((event) => {
     if (filterTab === 'upcoming') return !event.isPast;
     if (filterTab === 'past') return event.isPast;
-    if (filterTab === 'music') return event.category === 'Music & Nightlife';
-    if (filterTab === 'adventure') return event.category === 'Adventure Festival';
+    if (filterTab === 'music') return !event.isPast && (event.category.toLowerCase().includes('music') || event.category === 'Festivals');
+    if (filterTab === 'adventure') return !event.isPast && event.category.toLowerCase().includes('adventure');
     return true;
   });
 
@@ -210,7 +210,7 @@ export const EventsView: React.FC = () => {
             </div>
             <div>
               <h3 className="font-display text-lg font-black text-white">
-                Hornbill 2026 Campsite Terms &amp; Conditions
+                Wiktrip Campsite Terms &amp; Conditions
               </h3>
               <p className="text-xs text-neutral-300 mt-0.5">
                 Review booking &amp; payment rules, cancellation policy, ILP requirement, food court, campfire &amp; guest responsibilities.

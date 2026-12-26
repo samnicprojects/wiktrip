@@ -305,11 +305,12 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: 'event-hornbill',
-    title: 'The Hornbill Music Festival 2026',
-    date: 'Dec 01 - 12, 2026',
-    time: '09:00 AM onwards',
+    title: 'The Hornbill Music Festival 2026 (Concluded)',
+    date: 'Concluded Dec 01 - 12, 2026',
+    time: 'Past Event',
     location: 'Wiktrip Campsite, 1.2 km from Festival Ground, Kisama Heritage Village, Kohima, Nagaland',
-    category: 'Festivals',
+    category: 'Previous Events',
+    isPast: true,
     price: 2600,
     image: '/images/events/hornbill-festival-banner.jpg',
     gallery: [

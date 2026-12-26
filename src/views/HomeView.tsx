@@ -16,7 +16,6 @@ import {
 } from '../data/mockData';
 import { SafeImage } from '../components/SafeImage';
 import { HeroBanner } from '../components/HeroBanner';
-import { HornbillCampsiteSection } from '../components/HornbillCampsiteSection';
 import {
   Compass,
   MapPin,
@@ -245,12 +244,6 @@ export const HomeView: React.FC = () => {
       <HeroBanner />
 
       {/* =========================================================================
-          SECTION 2: HORNBILL FESTIVAL 2026 CAMPSITE BASE CAMP (DEDICATED SECTION)
-          Created from the festival base camp flyer with packages, inclusions & amenities
-          ========================================================================= */}
-      <HornbillCampsiteSection />
-
-      {/* =========================================================================
           SECTION 2: EXPLORE BY CATEGORY (ECOSYSTEM NAVIGATION)
           Moved to top directly below HeroBanner with rich image, overview & landing page links
           ========================================================================= */}
@@ -317,8 +310,8 @@ export const HomeView: React.FC = () => {
                 title: 'Events & Festivals',
                 sub: 'Music & Cultural Fests',
                 tag: 'Gatherings',
-                overview: 'Hornbill Music Festival, OFAM Dambuk, Ziro Festival, and official festival campsite bookings.',
-                image: '/images/events/hornbill-festival-banner.jpg',
+                overview: 'Partung Winter Carnival, Ziro Festival, OFAM Dambuk, and official festival campsite bookings.',
+                image: '/images/events/ziro-festival-music.jpg',
                 icon: Music,
                 btnText: 'View Gatherings',
                 action: () => setCurrentPage('events')
@@ -890,7 +883,7 @@ export const HomeView: React.FC = () => {
             ))}
 
           {featuredTab === 'Events' &&
-            EVENTS_DATA.slice(0, 3).map((item) => (
+            EVENTS_DATA.filter((item) => !item.isPast).slice(0, 3).map((item) => (
               <div
                 key={item.id}
                 className="group bg-white rounded-2xl overflow-hidden border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
